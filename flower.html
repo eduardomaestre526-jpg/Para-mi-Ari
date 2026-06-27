@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para mi princesa</title>
+    <style>
+        /* CONFIGURACIÓN GENERAL */
+        
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        
+         :root {
+            --line-color: linear-gradient(to left top, #82ff86 20%, #144425, #104e1c);
+            --flower-center: radial-gradient(circle, #000, #ff5e00);
+            --leaf-color: radial-gradient(circle, #82ff86, #104e1c);
+            --petal-color: radial-gradient(circle, #ff5e00, #ffbb00);
+        }
+        /* Truco pro: Fondo fijo en un contenedor separado para evitar borrosidad en móviles */
+        
+        .background-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+        
+        body {
+            min-height: 100vh;
+            font-family: "Poppins", sans-serif;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        /* TÍTULO PRINCIPAL */
+        
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 1200px;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.9);
+            z-index: 10;
+        }
+        /* CONTENEDOR FLEXIBLE (HACE LA MAGIA PC / CELULAR) */
+        
+        .main-layout {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            gap: 40px;
+            z-index: 10;
+            margin-bottom: 40px;
+        }
+        /* TARJETA DE LA CARTA */
+        
+        .letter-card {
+            flex: 1;
+            max-width: 500px;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            /* Efecto vidrio premium */
+            -webkit-backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 15px;
+            font-size: 16px;
+            line-height: 1.6;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        /* Barra de scroll estética para la carta */
+        
+        .letter-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .letter-card::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .letter-card::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        /* SECCIÓN DE LA FLOR Y EL BOTÓN */
+        
+        .flower-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 550px;
+            position: relative;
+        }
+        
+        .flower_wrapper {
+            position: absolute;
+            bottom: 120px;
+            z-index: 5;
+        }
+        
+        .flower_stem {
+            width: 20px;
+            height: 320px;
+            background-image: var(--line-color);
+            border-radius: 20px;
+        }
+        
+        .flower_center {
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--flower-center);
+            z-index: 5;
+            opacity: 0;
+            animation: open-flower-center 1s ease-out forwards;
+            animation-delay: 1s;
+        }
+        
+        .flower_petal {
+            position: absolute;
+            width: 70px;
+            height: 140px;
+            background: var(--petal-color);
+            clip-path: ellipse(35% 50% at 50% 50%);
+            top: -40%;
+            left: 50%;
+            transform-origin: center bottom;
+            opacity: 0;
+            animation: open-flower-petal 1s ease-out forwards;
+        }
+        
+        .flower_petal-1 {
+            --rotate-deg: 0deg;
+            animation-delay: 1.2s;
+        }
+        
+        .flower_petal-2 {
+            --rotate-deg: 30deg;
+            animation-delay: 1.25s;
+        }
+        
+        .flower_petal-3 {
+            --rotate-deg: 60deg;
+            animation-delay: 1.3s;
+        }
+        
+        .flower_petal-4 {
+            --rotate-deg: 90deg;
+            animation-delay: 1.35s;
+        }
+        
+        .flower_petal-5 {
+            --rotate-deg: 120deg;
+            animation-delay: 1.4s;
+        }
+        
+        .flower_petal-6 {
+            --rotate-deg: 150deg;
+            animation-delay: 1.45s;
+        }
+        
+        .flower_petal-7 {
+            --rotate-deg: 180deg;
+            animation-delay: 1.5s;
+        }
+        
+        .flower_petal-8 {
+            --rotate-deg: 210deg;
+            animation-delay: 1.55s;
+        }
+        
+        .flower_petal-9 {
+            --rotate-deg: 240deg;
+            animation-delay: 1.6s;
+        }
+        
+        .flower_petal-10 {
+            --rotate-deg: 270deg;
+            animation-delay: 1.65s;
+        }
+        
+        .flower_petal-11 {
+            --rotate-deg: 300deg;
+            animation-delay: 1.7s;
+        }
+        
+        .flower_petal-12 {
+            --rotate-deg: 330deg;
+            animation-delay: 1.75s;
+        }
+        
+        .flower_leaf {
+            position: absolute;
+            width: 70px;
+            height: 120px;
+            background: var(--leaf-color);
+            border-radius: 100px 20px 100px 20px;
+            transform-origin: center bottom;
+        }
+        
+        .flower_leaf-1 {
+            left: 60%;
+            bottom: 120px;
+            transform: translateX(-45%) rotate(80deg);
+        }
+        
+        .flower_leaf-2 {
+            left: 60%;
+            bottom: 170px;
+            transform: translateX(-55%) rotate(-80deg);
+        }
+        
+        @keyframes open-flower-petal {
+            0% {
+                transform: translateX(-50%) translateY(50px) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-50%) translateY(0) rotate(var(--rotate-deg));
+                opacity: 1;
+            }
+        }
+        
+        @keyframes open-flower-center {
+            0% {
+                transform: translateX(-50%) scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+            }
+        }
+        /* LUCES FLOTANTES */
+        
+        .flower_light,
+        .light {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: rgb(255, 251, 0);
+            border-radius: 50%;
+            filter: blur(2px);
+            z-index: 1;
+        }
+        
+        .flower_light {
+            bottom: 380px;
+            animation: light-ans 4s linear infinite backwards;
+        }
+        /* Asignación de posiciones de luces */
+        
+        .light-1 {
+            left: 5%;
+            animation-delay: 1s;
+        }
+        
+        .light-2 {
+            left: 15%;
+            animation-delay: 0.5s;
+        }
+        
+        .light-3 {
+            left: 25%;
+            animation-delay: 0.3s;
+        }
+        
+        .light-4 {
+            left: 35%;
+            animation-delay: 0.9s;
+        }
+        
+        .light-5 {
+            left: 45%;
+            animation-delay: 1.5s;
+        }
+        
+        .light-6 {
+            left: 55%;
+            animation-delay: 3s;
+        }
+        
+        .light-7 {
+            left: 65%;
+            animation-delay: 2s;
+        }
+        
+        .light-8 {
+            left: 75%;
+            animation-delay: 3.5s;
+        }
+        
+        .light-9 {
+            left: 85%;
+            animation-delay: 2s;
+        }
+        
+        .light-10 {
+            left: 92%;
+            animation-delay: 3.5s;
+        }
+        
+        .light {
+            position: fixed;
+            bottom: 0px;
+            animation: light-ans-background 7s linear infinite backwards;
+            z-index: 1;
+        }
+        
+        @keyframes light-ans {
+            0% {
+                opacity: 0;
+                transform: translateY(0px);
+            }
+            25% {
+                opacity: 1;
+                transform: translateY(-50px) translateX(-20px);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-150px) translateX(20px);
+                filter: blur(2px);
+            }
+            75% {
+                transform: translateY(-200px) translateX(-20px);
+                filter: blur(2px);
+            }
+            100% {
+                transform: translateY(-300px);
+                opacity: 0;
+                filter: blur(10px);
+            }
+        }
+        
+        @keyframes light-ans-background {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                opacity: 1;
+                transform: translateY(-100px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-200px) translateX(-10px);
+            }
+            75% {
+                transform: translateY(-400px) translateX(15px);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-600px) translateX(-5px);
+            }
+        }
+        /* BOTÓN REPRODUCTOR */
+        
+        .flower-btn {
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(45deg, #ffbb00, #ff5e00);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            position: absolute;
+            bottom: 20px;
+            z-index: 100;
+        }
+        
+        .flower-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+        /* 📱 RESPONSIVIDAD TOTAL PARA TELÉFONOS 📱 */
+        
+        @media (max-width: 850px) {
+            body {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 20px;
+                margin-top: 10px;
+                margin-bottom: 20px;
+            }
+            .main-layout {
+                flex-direction: column;
+                /* Apila la carta y la flor de forma vertical natural */
+                gap: 25px;
+                margin-bottom: 20px;
+            }
+            .letter-card {
+                max-width: 100%;
+                max-height: none;
+                /* Permite leer toda la carta corrida hacia abajo */
+                font-size: 15px;
+                padding: 20px;
+            }
+            .flower-section {
+                width: 100%;
+                min-height: 480px;
+            }
+            .flower_wrapper {
+                transform: scale(0.75);
+                /* Escala la flor limpiamente sin perder calidad */
+                bottom: 100px;
+            }
+            .flower-btn {
+                bottom: 10px;
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Capa de fondo nítida -->
+    <div class="background-fixed"></div>
+
+    <!-- Archivo de música optimizado -->
+    <audio id="id_audio" src="musica.mp3"></audio>
+
+    <h1>TE DOY ESTA FLOR COMO SIGNO DE MI AMOR</h1>
+
+    <div class="main-layout">
+        <!-- Bloque Carta -->
+        <div class="letter-card">
+            Hoy día 27 de julio, no solo te veo como mi pareja, te veo como mi futura esposa. Con esta flor quiero prometer que siempre serás la única dentro de mi corazón, ya que eres tú la primera y la última en la que pienso cuando comienzo y termino mi día.<br><br>            Yo quiero ser más que una pareja para ti, quiero ser la persona en la cual puedas confiar libremente, ser a quien tú puedas decirle tus secretos más íntimos, además de sentirte segura de hacerlo. Tal vez te tenga lejos por ahora, pero no será
+            así por siempre, porque voy a esforzarme para un día tenerte a mi lado, para que de una vez por todas pueda darte todo el amor que te mereces.<br><br> Ya que ese amor será la base de todo nuestro futuro, porque así formaremos los pilares de
+            todos nuestros sueños y logros. Estando juntos, podemos construir poco a poco la vida que queremos y nos merecemos. Con esto quiero dar inicio a nuestro futuro juntos. Te prometo que siempre estaré a tu lado porque solo respiro y vivo por
+            ti.
+            <br><br> Te amo, Ari.
+        </div>
+
+        <!-- Bloque Flor e Interacción -->
+        <div class="flower-section">
+            <div class="flower_wrapper">
+                <div class="flower_stem"></div>
+                <div class="flower_center"></div>
+                <div class="flower_petal flower_petal-1"></div>
+                <div class="flower_petal flower_petal-2"></div>
+                <div class="flower_petal flower_petal-3"></div>
+                <div class="flower_petal flower_petal-4"></div>
+                <div class="flower_petal flower_petal-5"></div>
+                <div class="flower_petal flower_petal-6"></div>
+                <div class="flower_petal flower_petal-7"></div>
+                <div class="flower_petal flower_petal-8"></div>
+                <div class="flower_petal flower_petal-9"></div>
+                <div class="flower_petal flower_petal-10"></div>
+                <div class="flower_petal flower_petal-11"></div>
+                <div class="flower_petal flower_petal-12"></div>
+
+                <div class="flower_leaf flower_leaf-1"></div>
+                <div class="flower_leaf flower_leaf-2"></div>
+
+                <div class="flower_light flower_light-1"></div>
+                <div class="flower_light flower_light-2"></div>
+                <div class="flower_light flower_light-3"></div>
+                <div class="flower_light flower_light-4"></div>
+                <div class="flower_light flower_light-5"></div>
+                <div class="flower_light flower_light-6"></div>
+                <div class="flower_light flower_light-7"></div>
+                <div class="flower_light flower_light-8"></div>
+            </div>
+
+            <button class="flower-btn">CLICK AQUI</button>
+        </div>
+    </div>
+
+    <!-- Luces de fondo -->
+    <div class="light light-1"></div>
+    <div class="light light-2"></div>
+    <div class="light light-3"></div>
+    <div class="light light-4"></div>
+    <div class="light light-5"></div>
+    <div class="light light-6"></div>
+    <div class="light light-7"></div>
+    <div class="light light-8"></div>
+    <div class="light light-9"></div>
+    <div class="light light-10"></div>
+
+    <audio id="id_audio" src="musica.mp3" preload="auto"></audio>
+
+    <script>
+        const floweBtn = document.querySelector(".flower-btn");
+        const audio = document.getElementById("id_audio");
+
+        floweBtn.onclick = () => {
+            audio.load();
+            audio.volume = 0.7;
+            audio.play().catch(error => {
+                console.log("Error al reproducir: ", error);
+            });
+        }
+    </script>
+</body>
+
+</html>
+</body>
+
+</html>
